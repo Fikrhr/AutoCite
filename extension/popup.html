@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+  <title>AutoCite</title>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="topbar">
+        <div class="brand"><span class="light">Auto</span><span class="bold">Cite</span></div>
+        <div id="account"></div>
+      </div>
+      <p class="eyebrow">Referensi ilmiah</p>
+      <h1>Temukan sumber untuk tulisanmu</h1>
+      <p class="lead">Blok teks di Google Docs, lalu AutoCite mencarikan jurnal yang relevan beserta pratinjau isinya.</p>
+    </header>
+    <div class="body">
+
+    <section id="login-section" class="panel" hidden>
+      <p class="muted">Masuk dengan Google untuk mulai mencari sitasi.</p>
+      <button id="btn-login" class="btn filled">Masuk dengan Google</button>
+    </section>
+
+    <section id="main-section" class="stack" hidden>
+     <div class="panel">
+      <h2>Teks Terpilih</h2>
+      <textarea id="text" rows="3" class="selected" aria-label="Teks terpilih" placeholder="Blok teks di Google Docs lalu klik Ambil teks terpilih. Atau tempel teks di sini."></textarea>
+      <div class="row"><button id="btn-paste" class="btn outline">Ambil teks terpilih</button><button id="btn-search" class="btn filled grow">Cari Sumber Referensi</button></div>
+      <label class="pos fmt lang">Bahasa jurnal<select id="lang" aria-label="Bahasa jurnal"><option value="all">Semua (Indonesia dan Inggris)</option><option value="id">Indonesia</option><option value="en">Internasional (Inggris)</option></select></label>
+      <p id="quota" class="muted"></p>
+      <button id="btn-upgrade" class="btn filled wide" hidden>Upgrade ke Premium</button>
+      <p id="status" class="muted" role="status"></p>
+     </div>
+
+      <div id="results-wrap" class="panel" hidden>
+        <h2>Rekomendasi Referensi</h2>
+        <label class="pos fmt">Format sitasi<select id="format" aria-label="Format sitasi"></select></label>
+        <ul id="results"></ul>
+      </div>
+
+      <details id="history-wrap" class="panel" hidden>
+        <summary>Riwayat Pencarian</summary>
+        <ul id="history"></ul>
+        <button id="btn-clear-history" class="btn outline small">Hapus semua riwayat</button>
+      </details>
+    </section>
+
+    <section id="pay-overlay" class="panel" hidden>
+      <div class="pay-head"><strong>Upgrade Premium</strong><button id="pay-close" class="btn outline small">Tutup</button></div>
+      <div id="pay-plan" class="pay-plan">
+        <div class="pay-price" id="pay-price"></div>
+        <ul class="pay-perks"><li>Pencarian tanpa batas setiap hari</li><li>Semua format sitasi: APA, MLA, IEEE, Harvard</li><li>Aktif sesuai masa paket, tanpa langganan otomatis</li></ul>
+        <button id="pay-start" class="btn filled wide">Bayar sekarang</button>
+        <p class="muted">Metode: transfer bank (virtual account), QRIS, GoPay, ShopeePay, kartu kredit/debit, dan lainnya, diproses aman oleh Midtrans.</p>
+      </div>
+      <p id="pay-status" class="muted" role="status"></p>
+      <iframe id="pay-frame" title="Pembayaran Midtrans" hidden></iframe>
+      <div class="row" id="pay-actions" hidden><button id="pay-check" class="btn outline grow">Saya sudah bayar</button><button id="pay-newtab" class="btn outline grow">Buka di tab baru</button></div>
+    </section>
+
+        </div>
+    <footer><a href="options.html" target="_blank">Pengaturan</a></footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

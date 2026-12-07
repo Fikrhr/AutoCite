@@ -1,0 +1,26 @@
+/* Tema AutoCite: font Plus Jakarta Sans (disimpan lokal), kartu bulat dengan bayangan lembut.
+   Warna merek (maroon dan sand) tidak diubah. */
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
+
+
+:root{--maroon:#963A36;--maroon-dark:#7A2420;--brand:#6B1A15;--sand:#FAE3B4;--ink:#1B1214;--muted:#6F6466;--line:#EADFDD;--bg:#F7F4F3;--shadow:0 1px 2px rgba(107,26,21,.06),0 10px 30px rgba(107,26,21,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);font-size:14px;line-height:1.5;padding-bottom:40px}
+.hero{padding:22px max(20px,calc(50% - 250px)) 70px;color:#fff;background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.2px) 0 0/16px 16px,linear-gradient(160deg,var(--brand),var(--maroon))}
+.brand{font-size:19px;margin-bottom:18px}.light{font-weight:400}.bold{font-weight:800}
+.eyebrow{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.panel{display:block;max-width:500px;margin:-46px auto 0;background:#fff;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+label{font-weight:700;font-size:13px}
+input,select{width:100%;padding:10px 12px;margin:6px 0 4px;font:inherit;font-size:13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:0;border-color:var(--maroon);box-shadow:0 0 0 4px rgba(150,58,54,.12)}
+small{color:var(--muted);display:block;margin-bottom:16px;font-size:12px}
+h2{font-size:16px;font-weight:800;letter-spacing:-.02em;margin:26px 0 8px}
+button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:999px;padding:9px 18px;border:1.5px solid var(--maroon);background:#fff;color:var(--maroon-dark)}
+button:hover{background:#FBEFEF}
+#save{background:var(--maroon);color:#fff;box-shadow:0 4px 12px rgba(150,58,54,.28)}#save:hover{background:var(--maroon-dark)}
+pre{white-space:pre-wrap;font-size:12px;color:#334155;margin:6px 0 0}

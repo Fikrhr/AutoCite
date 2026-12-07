@@ -1,0 +1,16 @@
+name = "autocite-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+MIDTRANS_ENV = "sandbox"            # ganti "production" setelah akun Midtrans disetujui
+PRICE_IDR = "29000"                 # harga Premium (rupiah)
+PLAN_DAYS = "30"                    # masa aktif tiap pembelian (hari)
+GOOGLE_CLIENT_ID = "796241063270-lghk5osog1ldcq3fj7239ufq1e1tl35m.apps.googleusercontent.com"
+ALLOWED_ORIGIN = "chrome-extension://mfgmjldcbmbhokgoghlkndkneelmhnkl,chrome-extension://omjdcpdifhojikbgeilbibmpkpgcakng"
+
+[[kv_namespaces]]
+binding = "DB"
+id = "5034d94dc8bd49e0a1ff20d065384b12"           # dari: npx wrangler kv namespace create DB
+
+# Rahasia (JANGAN ditulis di sini): npx wrangler secret put MIDTRANS_SERVER_KEY
