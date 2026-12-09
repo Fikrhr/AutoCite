@@ -12,19 +12,21 @@ Situs: [autociteapp.my.id](https://autociteapp.my.id)
 
 | Use case | Status |
 |---|---|
-| UC-01 Login dengan Google | Selesai (termasuk keluar yang mencabut izin akun) |
-| UC-02 Pilih teks di Google Docs | Selesai dengan cara cadangan (Docs merender teks di canvas, sehingga seleksi dibaca lewat perintah salin atau clipboard; bisa juga tempel manual) |
-| UC-03 Cari sumber referensi (LLM + Semantic Scholar, Crossref, OpenAlex) | Selesai, termasuk rerank Gemini dan usulan referensi AI (lihat di bawah) |
+| UC-01 Login dengan Google | Selesai |
+| UC-02 Pilih teks di Google Docs | Selesai dengan cara cadangan tiga lapis (content script, perintah salin iframe, clipboard) atau tempel manual, karena Docs merender teks di canvas |
+| UC-03 Cari sitasi (LLM + Semantic Scholar, Crossref, OpenAlex) | Selesai, termasuk rerank Gemini dan usulan referensi AI (lihat di bawah) |
 | UC-04 Lihat rekomendasi referensi | Selesai |
-| UC-04b Pratinjau jurnal | Selesai: ringkasan "tentang jurnal ini" (TLDR Semantic Scholar atau kalimat awal abstrak), abstrak dengan kata kunci tersorot, jumlah kutipan, DOI, indikator kecocokan, tombol "Cari abstrak", dan ringkasan Bahasa Indonesia |
-| UC-05 Sisipkan sitasi ke dokumen | Selesai: disisipkan lewat Google Docs API setelah kalimat yang dipilih (cadangan: salin ke clipboard) |
+| UC-05 Sisipkan sitasi ke dokumen | Selesai: disisipkan lewat Google Docs API sebelum tanda baca akhir kalimat yang dipilih (cadangan: salin ke clipboard) |
 | UC-06 Pilih format sitasi | Selesai: APA 7 untuk akun Free; MLA 9, IEEE, dan Harvard khusus Premium |
-| UC-07 Daftar pustaka | Sebagian: salin entri per referensi; belum ada daftar otomatis di dokumen |
-| UC-08 Riwayat pencarian | Selesai: 20 pencarian terakhir, bisa dibuka lagi tanpa memakai kuota, bisa dihapus |
-| UC-09 Preferensi sitasi | Selesai: format bawaan dan jumlah referensi per pencarian di Pengaturan |
-| UC-10 Upgrade premium + pembayaran | Selesai di sandbox Midtrans: bayar di panel (kartu, QRIS, e-wallet, VA bank, dll. sesuai yang diaktifkan di dashboard Midtrans), Premium tanpa batas 30 hari. Butuh backend di `backend/` |
+| UC-07 Lihat daftar pustaka | Selesai: entri terformat sesuai gaya aktif, disalin lewat tombol Salin Daftar Pustaka. Daftar otomatis di akhir dokumen belum ada (lihat Rencana pengembangan) |
+| UC-08 Lihat riwayat pencarian | Selesai: 20 pencarian terakhir, bisa dibuka lagi tanpa memakai kuota, bisa dihapus |
+| UC-09 Kelola preferensi sitasi | Selesai: format bawaan dan jumlah referensi per pencarian (3, 5, 8, 10) di Pengaturan |
+| UC-10 Upgrade ke Premium | Selesai: panel upgrade, Premium tanpa batas 30 hari |
+| UC-11 Logout | Selesai: izin akun dicabut di Google dan data sesi, hasil, serta riwayat akun dihapus |
+| UC-12 Memilih bahasa jurnal | Selesai: Semua / Indonesia / Internasional, kartu diberi chip ID/EN |
+| UC-13 Melihat pratinjau jurnal | Selesai: TLDR atau abstrak dengan kata kunci tersorot, jumlah kutipan, DOI, indikator kecocokan, tombol "Cari abstrak", ringkasan Bahasa Indonesia |
+| UC-14 Melakukan pembayaran premium | Selesai di sandbox Midtrans: bayar di dalam panel (kartu, QRIS, e-wallet, VA bank, dll.), cadangan buka di tab baru. Butuh backend di `backend/` |
 | Kuota harian akun Free | Selesai: 10 pencarian/hari (hanya berkurang bila hasil ada); Premium tanpa batas |
-| Pilihan Bahasa jurnal | Selesai: Semua / Indonesia / Internasional, kartu diberi chip ID/EN |
 | Rerank Gemini + usulan referensi AI | Selesai (v0.9.0) |
 | Tes otomatis | 33 tes whitebox + 27 tes backend, semuanya lulus |
 
@@ -37,9 +39,7 @@ Chrome Extension Manifest V3 (JavaScript, UI panel samping), Chrome Identity API
 3. Klik ikon AutoCite, lalu Masuk dengan Google.
 4. Di Google Docs: blok kalimat, klik Ambil teks terpilih, klik Cari Sumber Referensi, pilih kalimat tujuan, lalu klik Sisipkan Sitasi. Gunakan Salin Daftar Pustaka untuk entri daftar pustaka.
 
-Catatan login:
-- Jika aplikasi di Google Cloud sudah berstatus In production, siapa pun bisa login. Karena belum diverifikasi Google, akan muncul layar "Google hasn't verified this app": klik **Advanced**, lalu **Go to AutoCite (unsafe)**, lalu **Allow**. Batas sementara 100 pengguna.
-- Jika masih berstatus Testing, hanya akun yang terdaftar sebagai penguji yang bisa login. Minta pemilik proyek menambahkan email Anda ke Test users.
+Catatan login: aplikasi sudah terverifikasi Google, jadi siapa pun bisa masuk dengan akun Google tanpa layar peringatan "unverified". Jika kamu memakai Client ID sendiri (lihat Setup pengembang) dan statusnya masih Testing, hanya akun yang terdaftar sebagai penguji yang bisa login.
 
 ### Tanpa API key di sisi pengguna
 Pengguna tidak perlu mengisi API key apa pun. Gemini dipanggil lewat backend (`POST /api/gemini`) dengan secret `GEMINI_API_KEY` di Cloudflare (lihat `backend/README.md`). Endpoint ini hanya menerima pengguna yang sudah login. Tanpa secret itu, AutoCite tetap berjalan memakai kata kunci sederhana, hanya tanpa fitur AI. Semantic Scholar, OpenAlex, dan Crossref dipakai tanpa key.
@@ -71,7 +71,7 @@ Hasil pengujian manual ada di `docs/Testing_AutoCite.xlsx`.
 1. Di Google Cloud Console, buat OAuth Client ID tipe Chrome Extension dengan Item ID sama dengan ID ekstensi, lalu isi `oauth2.client_id` di `extension/manifest.json`.
 2. Aktifkan Google Docs API.
 3. Tambahkan scope `https://www.googleapis.com/auth/documents` di Data Access.
-4. Selama pengembangan, daftarkan akun penguji di Audience (Test users). Agar pengguna baru bisa login tanpa didaftarkan, klik **Publish app** di Audience (status In production; layar peringatan "unverified" tetap muncul sampai aplikasi diverifikasi Google).
+4. Selama pengembangan, daftarkan akun penguji di Audience (Test users). Agar pengguna lain bisa login tanpa didaftarkan, klik **Publish app** di Audience (status In production); layar peringatan "unverified" tetap muncul sampai aplikasimu diverifikasi Google.
 5. Pastikan Branding terisi (nama aplikasi, email dukungan, email kontak pengembang).
 6. Deploy backend: ikuti `backend/README.md` (Cloudflare Worker, secret `MIDTRANS_SERVER_KEY`, `MIDTRANS_SIGNATURE_KEY`, `GEMINI_API_KEY`), lalu isi `API_BASE` di `extension/lib/config.js`.
 7. Untuk publish ke Chrome Web Store: `bash store/build-store.sh`, panduan lengkap di `docs/STORE.md`.
@@ -102,9 +102,8 @@ Font Plus Jakarta Sans (disimpan lokal di `extension/fonts/`, lisensi OFL), kart
 - Format IEEE memakai nomor urut kartu hasil (`[1]`, `[2]`, ...); penomoran antar pencarian belum otomatis.
 
 ## Rencana pengembangan
-- Daftar pustaka otomatis di akhir dokumen (UC-07 penuh) dan penomoran IEEE lintas pencarian.
+- Daftar pustaka otomatis di akhir dokumen (pengembangan lanjutan UC-07) dan penomoran IEEE lintas pencarian.
 - Pencarian lewat backend, dengan verifikasi token Google di server serta kuota dan status Premium di database server.
-- Verifikasi aplikasi di Google agar peringatan "unverified" hilang.
 - Pembayaran Midtrans mode production.
 
 ## Lisensi
