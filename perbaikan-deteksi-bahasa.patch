@@ -1,0 +1,52 @@
+diff --git a/extension/lib/lang.js b/extension/lib/lang.js
+index 1d6ff20..b622d66 100644
+--- a/extension/lib/lang.js
++++ b/extension/lib/lang.js
+@@ -4,14 +4,18 @@ const ID = new Set("yang dan di ke dari untuk dengan pada adalah ini itu dalam o
+ const EN = new Set("the of and in for with to is are was were by on from that this which as an at be or using based study analysis effect results".split(" "));
+ 
+ export function paperLang(p) {
+-  const l = String(p.language || "").toLowerCase();
+-  if (l.startsWith("id") || l === "in") return "id";
+-  if (l.startsWith("en")) return "en";
++  const meta = String(p.language || "").toLowerCase();
++  const metaLang = meta.startsWith("id") || meta === "in" ? "id" : meta.startsWith("en") ? "en" : "";
++
+   const words = `${p.title || ""} ${(p.abstract || "").slice(0, 600)}`.toLowerCase().match(/[a-z]+/g) || [];
+   let a = 0, b = 0;
+   for (const w of words) { if (ID.has(w)) a++; if (EN.has(w)) b++; }
+-  if (a + b < 2) return "";
+-  return a > b ? "id" : "en";
++  // Isi teks yang JELAS (selisih minimal 1,5x) mengalahkan label metadata, karena label dari repositori kampus
++  // kadang salah (mis. skripsi berbahasa Inggris diberi language "id"). Bila teks kurang jelas, pakai label.
++  let textLang = "";
++  if (a + b >= 4) textLang = a > b * 1.5 ? "id" : b > a * 1.5 ? "en" : "";
++  else if (!metaLang && a + b >= 2) textLang = a > b ? "id" : "en"; // perilaku lama bila tanpa label
++  return textLang || metaLang;
+ }
+ 
+ // mode: "all" | "id" | "en"
+diff --git a/tests/whitebox.test.mjs b/tests/whitebox.test.mjs
+index ccd434a..9f64a6b 100644
+--- a/tests/whitebox.test.mjs
++++ b/tests/whitebox.test.mjs
+@@ -4,6 +4,7 @@ import test from "node:test";
+ import assert from "node:assert/strict";
+ import worker, { classify } from "../backend/worker.js";
+ import { rerankPapers } from "../extension/lib/rerank.js";
++import { paperLang, matchesLang } from "../extension/lib/lang.js";
+ 
+ // ================= classify (backend/worker.js) =================
+ test("classify P1: settlement -> paid", () => assert.equal(classify({ transaction_status: "settlement" }), "paid"));
+@@ -88,3 +89,11 @@ test("rerank: kandidat tanpa judul dan abstrak tidak membuat error", async () =>
+   const r = await rerankPapers([{}, { title: "B" }], "teks", ok("[1,2]"));
+   assert.equal(r.length, 2); assert.equal(r[0].title, "B");
+ });
++
++// ---------- Deteksi bahasa jurnal (lib/lang.js) ----------
++const enText = { title: "Pre-service English teachers acceptance of AI-based writing tools in English academic writing", abstract: "In the current era of rapid technological advancement, a new phenomenon has emerged with the increasing integration of artificial intelligence in various educational contexts. This study aims to explore the factors that may influence acceptance." };
++test("lang L1: label metadata 'id' tetapi isi jelas Inggris -> en (bug repositori kampus)", () => assert.equal(paperLang({ ...enText, language: "id" }), "en"));
++test("lang L2: label 'id' dan isi Indonesia -> id", () => assert.equal(paperLang({ title: "Pengaruh penggunaan media pembelajaran terhadap hasil belajar siswa", abstract: "Penelitian ini bertujuan untuk mengetahui pengaruh yang signifikan dari media pembelajaran dan hasil belajar.", language: "id" }), "id"));
++test("lang L3: judul pendek tanpa petunjuk, label 'id' -> tetap id", () => assert.equal(paperLang({ title: "Kajian Pustaka", language: "id" }), "id"));
++test("lang L4: tanpa label, isi Inggris -> en", () => assert.equal(paperLang(enText), "en"));
++test("lang L5: filter Indonesia membuang paper Inggris berlabel id", () => assert.equal(matchesLang({ ...enText, language: "id" }, "id"), false));

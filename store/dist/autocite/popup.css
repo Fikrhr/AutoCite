@@ -1,0 +1,127 @@
+/* Tema AutoCite: font Plus Jakarta Sans (disimpan lokal), kartu bulat dengan bayangan lembut.
+   Warna merek (maroon dan sand) tidak diubah. */
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
+
+:root{
+  --maroon:#963A36;--maroon-dark:#7A2420;--brand:#6B1A15;--sand:#FAE3B4;--sand-soft:#FFF6E3;
+  --ink:#1B1214;--muted:#6F6466;--line:#EADFDD;--bg:#F7F4F3;--tint:#FBEFEF;
+  --shadow:0 1px 2px rgba(107,26,21,.06),0 10px 30px rgba(107,26,21,.10);
+  --shadow-sm:0 1px 2px rgba(107,26,21,.06),0 4px 14px rgba(107,26,21,.08);
+}
+*{box-sizing:border-box}
+body{min-width:300px;margin:0;background:var(--bg);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-size:13px;line-height:1.5}
+
+/* Hero */
+.hero{position:relative;padding:18px 18px 64px;color:#fff;
+  background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.2px) 0 0/16px 16px,linear-gradient(160deg,var(--brand) 0%,var(--maroon) 100%)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:20px}
+.brand{font-size:19px;color:#fff;letter-spacing:-.01em}.light{font-weight:400}.bold{font-weight:800}
+#account{display:flex;align-items:center;gap:8px;font-size:11px;color:rgba(255,255,255,.8);min-width:0}
+#account span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.eyebrow{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+h1{margin:0 0 8px;font-size:27px;line-height:1.1;font-weight:800;letter-spacing:-.035em}
+.lead{margin:0;font-size:13px;color:rgba(255,255,255,.82);max-width:34em}
+
+/* Konten bertumpuk di atas hero */
+.body{position:relative;margin-top:-44px;padding:0 14px 18px;display:flex;flex-direction:column;gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.panel{background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+h2{margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.muted{color:var(--muted);font-size:12px;margin:8px 0 0}
+
+.selected{width:100%;background:var(--sand-soft);border:1.5px solid transparent;border-radius:16px;padding:12px 14px;font:inherit;font-size:13px;color:var(--ink);resize:vertical;margin-bottom:12px;transition:border-color .15s,box-shadow .15s}
+.selected:focus{outline:0;border-color:var(--maroon);box-shadow:0 0 0 4px rgba(150,58,54,.12)}
+.selected::placeholder{color:#8a7a62}
+
+/* Tombol */
+.btn{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:999px;padding:10px 16px;border:1.5px solid var(--maroon);transition:background .15s,box-shadow .15s,transform .05s}
+.btn:active{transform:translateY(1px)}
+.filled{background:var(--maroon);color:#fff;box-shadow:0 4px 12px rgba(150,58,54,.28)}
+.filled:hover{background:var(--maroon-dark)}
+.outline{background:#fff;color:var(--maroon-dark)}
+.outline:hover{background:var(--tint)}
+.hero .outline{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.hero .outline:hover{background:rgba(255,255,255,.22)}
+.btn:disabled{opacity:.55;cursor:default;box-shadow:none}
+.wide{width:100%}
+.small{padding:4px 12px;font-size:11px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.grow{flex:1}
+#btn-login{width:100%;padding:13px 16px;font-size:14px}
+#login-section{padding:24px 22px}
+#login-section .muted{margin:0 0 18px;font-size:13px;line-height:1.55;text-align:center}
+
+ul{list-style:none;margin:0;padding:0}
+#results{display:flex;flex-direction:column;gap:14px}
+#results-wrap .ref-card{box-shadow:none;border:1.5px solid var(--line)}
+.pos{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 10px}
+.pos select,.fmt select{display:block;width:100%;margin-top:4px;padding:8px 10px;font:inherit;font-size:12px;font-weight:500;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.fmt{margin-bottom:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions.second{margin-top:8px;align-items:center}
+
+/* Kartu referensi */
+.ref-card{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--shadow-sm);border:1px solid rgba(234,223,221,.7)}
+.ref-card .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--tint);color:var(--maroon-dark);font-size:11px;font-weight:800;margin-bottom:8px}
+.ref-card .t{font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.ref-card .m{color:var(--muted);font-size:12px;margin:6px 0 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--muted);font-size:11px;font-weight:600}
+.chip.match{background:#E7F4EA;color:#1F6B3A}
+.chip.part{background:var(--sand-soft);color:#8A5A00}
+.chip.low{background:var(--tint);color:var(--maroon-dark)}
+
+/* Pratinjau isi jurnal */
+.about{background:var(--sand-soft);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.about .label{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A5A00;margin-bottom:4px}
+.about .txt{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.about .none{margin:0;font-size:12px;color:var(--muted)}
+.abs{margin-bottom:12px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.abs>summary{cursor:pointer;padding:9px 14px;font-size:12px;font-weight:700;color:var(--maroon-dark);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.abs>summary::-webkit-details-marker{display:none}
+.abs>summary::after{content:"▾";font-size:11px;transition:transform .15s}
+.abs[open]>summary::after{transform:rotate(180deg)}
+.abs-body{padding:0 14px 12px;font-size:12px;line-height:1.6;color:#33282A;max-height:260px;overflow:auto;white-space:pre-wrap}
+.abs-tools{padding:10px 14px 12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:8px}
+.abs-tools .src{font-size:11px;color:var(--muted)}
+.ai-box{background:var(--tint);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55;white-space:pre-wrap}
+.ai-box b{color:var(--maroon-dark)}
+mark{background:#FFE08A;color:inherit;border-radius:3px;padding:0 1px}
+.verify{font-size:11px;color:var(--muted);margin:0 0 12px}
+
+/* Riwayat */
+#history-wrap{padding:0}
+#history-wrap summary{cursor:pointer;padding:14px 18px;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);list-style:none}
+#history-wrap summary::-webkit-details-marker{display:none}
+#history-wrap[open] summary{padding-bottom:10px}
+#history{padding:0 14px 8px;display:flex;flex-direction:column;gap:8px}
+#history li{display:flex;gap:6px;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#history .open{flex:1;text-align:left;background:#fff;border:0;padding:9px 12px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+#history .open:hover{background:var(--tint)}
+#history .open small{display:block;color:var(--muted);margin-top:2px}
+#history .del{border:0;border-left:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;padding:0 12px;font-size:16px}
+#history .del:hover{color:var(--maroon-dark);background:var(--tint)}
+#btn-clear-history{margin:0 18px 16px}
+
+/* Premium dan pembayaran */
+#btn-upgrade{margin:10px 0 0}
+.pay-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:15px;color:var(--maroon-dark)}
+.pay-plan{background:var(--sand-soft);border-radius:16px;padding:16px;margin-bottom:10px}
+.pay-price{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--maroon-dark)}
+.pay-perks{margin:10px 0 14px;font-size:13px}
+.pay-perks li{border:0;border-radius:0;padding:0 0 0 24px;margin:0 0 6px;position:relative}
+.pay-perks li::before{content:"✓";position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--maroon);color:#fff;font-size:10px;font-weight:800;text-align:center;line-height:17px}
+#pay-frame{width:100%;height:560px;border:1px solid var(--line);border-radius:16px;margin:8px 0;background:#fff}
+#pay-actions{margin-top:6px}
+
+footer{padding:2px 18px 18px;font-size:11px;text-align:center}footer a{color:var(--muted)}
+:focus-visible{outline:2px solid var(--maroon-dark);outline-offset:2px}
+[hidden]{display:none!important}
+
+.about .src{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+
+.lang{margin:12px 0 0}
+.chip.lang-id,.chip.lang-en{font-weight:700;letter-spacing:.04em}

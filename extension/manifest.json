@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AutoCite",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Rekomendasi sitasi ilmiah otomatis untuk Google Docs berbasis AI dan semantic search.",
   "permissions": [
     "identity",
@@ -56,7 +56,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgoxgZ1kE/CKD4dTE2CJR0pzHAQ3bFGzbgNPHgZyJbjvCJwVA6Ws/r0p5RM9SfwjiT+FeKgNit/4eHxgqHjoyTMgz0CGQxaUmceBnc2dkXTLSZ5+84zKB40askIgYBJU2K+ae9UeATubmzQnZVLsFur+YCL2TONXfUtSmPgtZKEYx9USNQv7cW/BabO2fwXvYe+noQNLbZnHUaD8GIGJy2/wmwz5EKefc3AxGlFQIMkJ/Sl21Z5woK5JgD47DizKi923crJxHrmdRspQmfAJ00C9yWSP/RqNerTlSORJ7YosXIZ/kroMY0N9rgg2czFLoxTJxDFpX80K2MwtsJbD3pQIDAQAB",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlEGopw0xaKTApDEm/iHmQ1JkCC3ZnIaV+zHqlZ0EMygugEET0Ym/7eV8shMevaaYg7cD31u4nS2rz6rsnB7ZyYIh+IaMmqYGfFXBR3LpGNEeFP3hVhkweAuj2TmzOhSLFUGzx1MgfHyYagU5ljD23KUloS88dH6jMqSjEt30AcHgSEQkJB40O4UCH4ajge4py4Ia8bIYbQmlpz3kDkEZdI66snHDOf7irXsqIAyZKn8fgR2vVTuv2dSOG4fBEHxYYPQyi7MMSCgwVp48J4papGl6Rwrq77It7AtSg9ZY/6jz6pr5LaQ3OwTMOZth9DOAVe4jpfHFuaonJ7cvm6VsrQIDAQAB",
   "side_panel": {
     "default_path": "popup.html"
   }

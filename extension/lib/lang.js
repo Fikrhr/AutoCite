@@ -4,14 +4,18 @@ const ID = new Set("yang dan di ke dari untuk dengan pada adalah ini itu dalam o
 const EN = new Set("the of and in for with to is are was were by on from that this which as an at be or using based study analysis effect results".split(" "));
 
 export function paperLang(p) {
-  const l = String(p.language || "").toLowerCase();
-  if (l.startsWith("id") || l === "in") return "id";
-  if (l.startsWith("en")) return "en";
+  const meta = String(p.language || "").toLowerCase();
+  const metaLang = meta.startsWith("id") || meta === "in" ? "id" : meta.startsWith("en") ? "en" : "";
+
   const words = `${p.title || ""} ${(p.abstract || "").slice(0, 600)}`.toLowerCase().match(/[a-z]+/g) || [];
   let a = 0, b = 0;
   for (const w of words) { if (ID.has(w)) a++; if (EN.has(w)) b++; }
-  if (a + b < 2) return "";
-  return a > b ? "id" : "en";
+  // Isi teks yang JELAS (selisih minimal 1,5x) mengalahkan label metadata, karena label dari repositori kampus
+  // kadang salah (mis. skripsi berbahasa Inggris diberi language "id"). Bila teks kurang jelas, pakai label.
+  let textLang = "";
+  if (a + b >= 4) textLang = a > b * 1.5 ? "id" : b > a * 1.5 ? "en" : "";
+  else if (!metaLang && a + b >= 2) textLang = a > b ? "id" : "en"; // perilaku lama bila tanpa label
+  return textLang || metaLang;
 }
 
 // mode: "all" | "id" | "en"

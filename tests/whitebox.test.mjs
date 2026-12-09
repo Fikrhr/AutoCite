@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker, { classify } from "../backend/worker.js";
 import { rerankPapers } from "../extension/lib/rerank.js";
+import { paperLang, matchesLang } from "../extension/lib/lang.js";
 
 // ================= classify (backend/worker.js) =================
 test("classify P1: settlement -> paid", () => assert.equal(classify({ transaction_status: "settlement" }), "paid"));
@@ -88,3 +89,11 @@ test("rerank: kandidat tanpa judul dan abstrak tidak membuat error", async () =>
   const r = await rerankPapers([{}, { title: "B" }], "teks", ok("[1,2]"));
   assert.equal(r.length, 2); assert.equal(r[0].title, "B");
 });
+
+// ---------- Deteksi bahasa jurnal (lib/lang.js) ----------
+const enText = { title: "Pre-service English teachers acceptance of AI-based writing tools in English academic writing", abstract: "In the current era of rapid technological advancement, a new phenomenon has emerged with the increasing integration of artificial intelligence in various educational contexts. This study aims to explore the factors that may influence acceptance." };
+test("lang L1: label metadata 'id' tetapi isi jelas Inggris -> en (bug repositori kampus)", () => assert.equal(paperLang({ ...enText, language: "id" }), "en"));
+test("lang L2: label 'id' dan isi Indonesia -> id", () => assert.equal(paperLang({ title: "Pengaruh penggunaan media pembelajaran terhadap hasil belajar siswa", abstract: "Penelitian ini bertujuan untuk mengetahui pengaruh yang signifikan dari media pembelajaran dan hasil belajar.", language: "id" }), "id"));
+test("lang L3: judul pendek tanpa petunjuk, label 'id' -> tetap id", () => assert.equal(paperLang({ title: "Kajian Pustaka", language: "id" }), "id"));
+test("lang L4: tanpa label, isi Inggris -> en", () => assert.equal(paperLang(enText), "en"));
+test("lang L5: filter Indonesia membuang paper Inggris berlabel id", () => assert.equal(matchesLang({ ...enText, language: "id" }, "id"), false));
